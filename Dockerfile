@@ -1,4 +1,4 @@
-FROM cgr.dev/chainguard/python:latest-dev@sha256:79cf63d11b9c9b0858e6b73eeff5a80d258ee590b99407cb4dd4690a90b257fc AS builder
+FROM cgr.dev/chainguard/python:latest-dev@sha256:6ae83a1c5686b69809f87b9796a43c65160f6409bc225f30b425daeae8b13b92 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -15,7 +15,7 @@ COPY --chown=nonroot:nonroot requirements.txt .
 RUN pip install --no-cache-dir --require-hashes \
     --target=/build/site-packages -r requirements.txt
 
-FROM cgr.dev/chainguard/python:latest@sha256:54479ac01996bc9a46d6766cbc7986d7f33f53cd57b1d50fba7b288ee7f06a2d AS final
+FROM cgr.dev/chainguard/python:latest@sha256:ef6eef15e1808d37277091a68a08bab6ef56c3b505899b9a58d50300d948c0ee AS final
 
 # Overridable at build time (default is dev):
 # --build-arg APP_VERSION=$(git rev-parse --short HEAD)
