@@ -2,5 +2,5 @@
 # Regenerate the lock with:
 #   pip-compile --generate-hashes --output-file=requirements.txt requirements.in
 fastapi==0.165.0
-uvicorn==0.54.0
+uvicorn==0.55.0
 prometheus-client==0.26.0
